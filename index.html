@@ -343,6 +343,30 @@
       header{position:relative}
       .menu{display:none}
     }
+  
+    .topbar{display:none}
+    .winter{display:grid;grid-template-columns:1fr 32%;background:#191d21;color:white;overflow:hidden;border-radius:20px;align-items:center}
+    .intro{padding:clamp(24px,4vw,60px)}
+    .intro strong{font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+    .intro strong,.intro span{color:var(--yellow1)}
+    .intro h1{font-size:clamp(36px,5vw,63px);letter-spacing:-.05em;line-height:1.04;margin:24px 0;color:white}
+    .intro p{font-size:18px;line-height:1.5;color:#e3e7ea;max-width:49ch}
+    .intro .heroActions{margin-top:28px}
+    .winter video{display:block;width:100%;height:100%;object-fit:cover;min-height:0}
+    .fleet{display:grid;grid-template-columns:1.7fr 1fr 1fr 1.5fr;gap:10px;margin:18px 0 32px}
+    .fleet img{width:100%;object-fit:cover;height:clamp(160px,17vw,224px);border-radius:12px;filter:contrast(1.06) saturate(1.06)}
+    @media(max-width:760px){
+      .winter{grid-template-columns:100%}
+      .winter video{height:auto;max-height:75vh;object-fit:contain;background:#111}
+      .intro p{font-size:16px}
+      .fleet{grid-template-columns:1fr 1fr}
+      .fleet img:first-child,.fleet img:last-child{grid-column:span 2;height:auto}
+      .fleet img{height:auto;aspect-ratio:auto}
+      .cta .primary{display:none}
+      .hero{padding-top:12px}
+      .intro h1{font-size:clamp(26px,7vw,40px)}
+      .intro strong{font-size:10px}
+    }
   </style>
 </head>
 
@@ -384,51 +408,18 @@
   <main id="top">
     <section id="pocetna" class="hero">
       <div class="wrap">
-        <div class="heroGrid">
-          <div class="card heroMain">
-            <h1>Zemljani radovi i usluge mini bagerom</h1>
-            <p class="sub">
-              Mini Bager Dragan pruža pouzdane usluge iskopa, ravnanja terena, pripreme placa, postavljanje behaton kocki za staze i parking, kao i ostale zemljane radove.
-              Brz dogovor, ozbiljan pristup i pouzdan rad na terenu bez komplikacija.
-            </p>
-
-            <div class="badges" aria-label="Istaknute stavke">
-              <span class="badge">Mini bager usluge</span>
-              <span class="badge">Užice i Zlatiborski region</span>
-              <span class="badge">Brz izlazak na teren · spremni i za velike projekte</span>
-            </div>
-
+        <div class="winter">
+          <div class="intro">
+            <strong>Užice i Zlatiborski region</strong>
+            <h1>Mašine odmaraju.<br><span>Mi planiramo dalje.</span></h1>
+            <p>Posle sezone pune posla, i mi smo uzeli kratak predah. Hvala vam na poverenju!</p>
+            <p>Planirate iskop, ravnanje terena ili pripremu placa? Pozovite nas već danas da dogovorimo termin za vaš sledeći projekat.</p>
             <div class="heroActions">
-              <a class="btn primary" href="tel:+381612519456">Pozovi 061/251-9456</a>
-              <a class="btn dark" href="#usluge">Pogledaj usluge</a>
-              <a class="btn" href="#galerija">Galerija radova</a>
+              <a class="btn primary" href="tel:+381612519456">Pozovite 061 251 94 56</a>
+              <a class="btn dark" href="#usluge">Naše usluge ↓</a>
             </div>
-
-            <img class="heroImg" src="1dragan.jpg" alt="Mini bager Dragan na terenu" loading="eager" />
           </div>
-
-          <aside class="card sideBox" aria-label="Brzi kontakt">
-            <h3>Brzi kontakt</h3>
-            <div class="kv">
-              <div class="item">
-                <div class="k">Telefon</div>
-                <div class="v"><a href="tel:+381612519456">061/251-9456</a></div>
-              </div>
-              <div class="item">
-                <div class="k">Područje rada</div>
-                <div class="v">Užice · Zlatibor · okolina</div>
-              </div>
-              <div class="item">
-                <div class="k">Delatnost</div>
-                <div class="v">Iskopi, ravnanje, priprema terena, behaton staze i parking</div>
-              </div>
-            </div>
-
-            <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap">
-              <a class="btn dark" href="#kontakt">Kontakt</a>
-              <a class="btn" href="#teren">Slike sa terena</a>
-            </div>
-          </aside>
+          <video muted playsinline loop controls preload="metadata" poster="sneg.webp" aria-label="Mini bageri pod snegom na zimskom odmoru" src="zimski-predah.mp4"></video>
         </div>
       </div>
     </section>
@@ -524,7 +515,15 @@
 
     <section id="galerija" class="section">
       <div class="wrap">
+        <h2>Naše mašine</h2>
+        <div class="fleet">
+          <img src="1000074806.webp" alt="Dva mini bagera sa podignutim kašikama i vibro ploča" loading="lazy">
+          <img src="1000074805.webp" alt="Mini bager Wacker Neuson 3503" loading="lazy">
+          <img src="prevoz.webp" alt="Kamion i mini bager sa širokom kašikom" loading="lazy">
+          <img src="bageri.webp" alt="Bageri i priključci na terenu" loading="lazy">
+        </div>
         <h2>Galerija radova</h2>
+        <img class="heroImg" src="1dragan.jpg" alt="Mini bager Dragan na terenu" loading="lazy">
         <p class="muted">Radovi na iskopu, pripremi terena, transportu mašine i završnim površinama.</p>
 
         <div class="card" style="padding:16px">
@@ -638,6 +637,8 @@
   </footer>
 
   <script>
+    const clip = document.querySelector('.winter video');
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) clip.play().catch(() => {});
     document.getElementById('year').textContent = new Date().getFullYear();
   </script>
 </body>
